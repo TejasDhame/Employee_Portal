@@ -1,0 +1,39 @@
+﻿@model IEnumerable<EmployeePortal.Models.LeaveRequest>
+@{
+    ViewData["Title"] = "Leave Requests";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Leave Requests</h2>
+    <a class="btn btn-primary" href="/LeaveRequests/Create">Request Leave</a>
+</div>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Status</th>
+            <th>Reviewed By</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var l in Model)
+        {
+            <tr>
+                <td>@l.Employee?.FullName</td>
+                <td>@l.StartDate.ToShortDateString()</td>
+                <td>@l.EndDate.ToShortDateString()</td>
+                <td>@l.Status</td>
+                <td>@l.ReviewedBy</td>
+                <td>
+                    <a class="btn btn-sm btn-secondary" href="/LeaveRequests/Details/@l.Id">Details</a>
+                    @if (User.IsInRole("Admin") || User.IsInRole("HR"))
+                    {
+                        <a class="btn btn-sm btn-success" href="/LeaveRequests/Review/@l.Id">Review</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

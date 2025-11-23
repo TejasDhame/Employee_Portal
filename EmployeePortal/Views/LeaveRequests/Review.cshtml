@@ -1,0 +1,25 @@
+﻿@model EmployeePortal.Models.LeaveRequest
+
+@{
+    ViewData["Title"] = "Review Leave";
+}
+
+<h3>Review Leave Request</h3>
+<div class="card p-3">
+    <dl class="row">
+        <dt class="col-sm-3">Employee</dt>
+        <dd class="col-sm-9">@Model.Employee?.FullName</dd>
+
+        <dt class="col-sm-3">Period</dt>
+        <dd class="col-sm-9">@Model.StartDate:dd MMM yyyy – @Model.EndDate:dd MMM yyyy</dd>
+
+        <dt class="col-sm-3">Reason</dt>
+        <dd class="col-sm-9">@Model.Reason</dd>
+    </dl>
+    <form method="post" asp-action="Approve" asp-route-id="@Model.Id" class="d-inline">
+        <button class="btn btn-success">Approve</button>
+    </form>
+    <form method="post" asp-action="Reject" asp-route-id="@Model.Id" class="d-inline ms-2">
+        <button class="btn btn-danger">Reject</button>
+    </form>
+</div>

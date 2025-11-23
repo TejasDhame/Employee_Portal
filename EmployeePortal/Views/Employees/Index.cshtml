@@ -1,0 +1,35 @@
+﻿@model IEnumerable<EmployeePortal.Models.Employee>
+@{
+    ViewData["Title"] = "Employees";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Employees</h2>
+    @if (User.IsInRole("Admin") || User.IsInRole("HR"))
+    {
+        <a class="btn btn-primary" href="/Employees/Create">Add Employee</a>
+    }
+</div>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Code</th><th>Name</th><th>Department</th><th>Joined</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.EmpCode</td>
+                <td>@e.FullName</td>
+                <td>@e.Department?.Name</td>
+                <td>@e.DateOfJoining.ToShortDateString()</td>
+                <td>
+                    <a class="btn btn-sm btn-secondary" href="/Employees/Details/@e.Id">Details</a>
+                    @if (User.IsInRole("Admin") || User.IsInRole("HR"))
+                    {
+                        <a class="btn btn-sm btn-info" href="/Employees/Edit/@e.Id">Edit</a>
+                        <a class="btn btn-sm btn-danger" href="/Employees/Delete/@e.Id">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

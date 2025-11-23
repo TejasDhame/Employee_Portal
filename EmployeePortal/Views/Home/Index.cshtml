@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-4">Welcome to the Employee Portal</h1>
+        <p class="lead">Manage departments, employees, and leave requests all in one place.</p>
+        <hr class="my-4">
+        <p>Use the navigation menu above to get started.</p>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card text-white bg-primary mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Departments</h5>
+                        <p class="card-text">Add, update, and organize company departments.</p>
+                        <a href="/Departments" class="btn btn-light">Manage Departments</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Employees</h5>
+                        <p class="card-text">Manage employee profiles and assignments.</p>
+                        <a href="/Employees" class="btn btn-light">Manage Employees</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-warning mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Leave Requests</h5>
+                        <p class="card-text">Submit and review leave requests seamlessly.</p>
+                        <a href="/LeaveRequests" class="btn btn-light">Manage Leave</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
